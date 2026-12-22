@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คลังข้อสอบ | ExamHub</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--bg:#f7f9fc;--white:#fff;--green:#0f9f6e}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
+.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.brand span{color:#7dd3fc}nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#dbeafe;padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit}nav button.active,nav button:hover{background:#ffffff20;color:white}
+main{max-width:1120px;margin:auto;padding:30px 22px 60px}.hero{background:linear-gradient(120deg,#1d4ed8,#0f2d59);color:white;border-radius:22px;padding:38px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:8px 0 12px}.hero p{color:#dbeafe;margin:0 0 20px}.tag{font-size:13px;color:#bfdbfe;font-weight:700;letter-spacing:1px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 12px 12px #001a4a66)}.primary{background:#fff;color:#1d4ed8;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;font:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 30px}.stat,.panel,.exam-card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{color:var(--muted);font-size:14px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}.filters input,.filters select{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 13px;font:inherit;color:var(--ink)}.filters input{flex:1;min-width:210px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.exam-card{display:flex;flex-direction:column;gap:9px}.subject-icon{font-size:27px}.exam-card h3{margin:0;font-size:18px}.exam-card p{margin:0;color:var(--muted);font-size:14px}.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}.pill{background:var(--pale);color:#1d4ed8;padding:4px 9px;border-radius:20px;font-size:12px;width:max-content}.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}.btn{border:0;border-radius:9px;padding:9px 13px;background:var(--blue);color:white;font:inherit;cursor:pointer}.btn.secondary{background:#eef2f7;color:#334155}.empty{padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+#quizView{display:none}.timer{font-weight:800;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;padding:7px 12px;border-radius:10px;font-variant-numeric:tabular-nums}.history-item{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.history-item:last-child{border:0}.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.progress{height:8px;background:#e8edf5;border-radius:8px;overflow:hidden;margin:10px 0 22px}.progress div{height:100%;background:var(--blue);width:0;transition:.2s}.question{font-size:20px;font-weight:700;margin:12px 0 18px}.option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;padding:13px 15px;border-radius:11px;margin:9px 0;font:inherit;cursor:pointer}.option:hover{border-color:var(--blue);background:#f8fbff}.option.selected{border:2px solid var(--blue);background:var(--pale)}.quiz-actions{display:flex;justify-content:space-between;margin-top:20px;gap:10px}.result{text-align:center;padding:25px}.score{font-size:48px;color:var(--blue);font-weight:800}.notice{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:25px;border-top:1px solid var(--line);background:white}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{display:none}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr}.cards{grid-template-columns:1fr}main{padding:20px 14px}.hero{padding:25px}.section-head{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="brand">📚 Exam<span>Hub</span></div><nav><button class="active" data-page="home">หน้าหลัก</button><button data-page="library">คลังข้อสอบ</button><button data-page="history">ประวัติการสอบ</button><button data-page="about">เกี่ยวกับเว็บไซต์</button></nav></header>
+<main>
+<section id="homeView">
+<div class="hero"><div><div class="tag">LEARN • PRACTICE • IMPROVE</div><h1>เตรียมสอบให้มั่นใจ<br>เริ่มต้นได้ที่นี่</h1><p>ศูนย์รวมข้อสอบและแบบทดสอบออนไลน์ สำหรับนักเรียนระดับมัธยมศึกษาตอนปลาย ม.4–ม.6</p><button class="primary" onclick="showPage('library')">เริ่มทำข้อสอบ →</button></div><div class="hero-art">🎓</div></div>
+<div class="stats"><div class="stat"><strong>6</strong><span>กลุ่มสาระการเรียนรู้</span></div><div class="stat"><strong>ม.4–ม.6</strong><span>ระดับชั้นที่รองรับ</span></div><div class="stat"><strong>ออนไลน์</strong><span>ฝึกทำได้ทุกที่ทุกเวลา</span></div></div>
+<div class="section-head"><div><h2>หมวดข้อสอบยอดนิยม</h2><p>เลือกวิชาที่ต้องการฝึกฝน</p></div><button class="btn secondary" onclick="showPage('library')">ดูทั้งหมด</button></div>
+<div class="cards" id="featured"></div>
+</section>
+<section id="libraryView" style="display:none"><div class="section-head"><div><h2>คลังข้อสอบออนไลน์</h2><p>ค้นหาและเลือกแบบทดสอบตามวิชา ระดับชั้น และความยาก</p></div></div>
+<div class="filters"><input id="search" placeholder="🔎 ค้นหาชื่อข้อสอบหรือเนื้อหา..." oninput="renderCards()"><select id="grade" onchange="renderCards()"><option value="">ทุกระดับชั้น</option><option>ม.4</option><option>ม.5</option><option>ม.6</option></select><select id="subject" onchange="renderCards()"><option value="">ทุกวิชา</option><option>คณิตศาสตร์</option><option>วิทยาศาสตร์</option><option>ภาษาอังกฤษ</option><option>ภาษาไทย</option><option>สังคมศึกษา</option><option>เทคโนโลยี</option></select></div><div class="cards" id="allCards"></div></section>
+<section id="quizView"><div class="quiz-top"><button class="btn secondary" onclick="exitQuiz()">← กลับคลังข้อสอบ</button><span class="pill" id="quizLabel"></span><span class="timer" id="timer">⏱ 10:00</span></div><div class="panel"><div id="quizBody"></div></div></section>
+<section id="historyView" style="display:none"><div class="section-head"><div><h2>ประวัติการสอบ</h2><p>คะแนนและเวลาที่ใช้ในการสอบที่บันทึกไว้ในอุปกรณ์นี้</p></div><button class="btn secondary" onclick="clearHistory()">ล้างประวัติ</button></div><div id="historyList" class="panel"></div></section>
+<section id="aboutView" style="display:none"><div class="panel"><h2>เกี่ยวกับ ExamHub</h2><p>ExamHub เป็นเว็บไซต์ต้นแบบคลังข้อสอบและแบบทดสอบออนไลน์สำหรับนักเรียนระดับมัธยมศึกษาตอนปลาย มีเป้าหมายเพื่อช่วยให้นักเรียนทบทวนบทเรียน ฝึกทำโจทย์ และประเมินความเข้าใจของตนเอง</p><h3>คุณสมบัติหลัก</h3><ul><li>ค้นหาข้อสอบตามรายวิชาและระดับชั้น</li><li>ทำแบบทดสอบออนไลน์พร้อมระบบตรวจคำตอบ</li><li>ระบบจับเวลาสอบและส่งคำตอบอัตโนมัติเมื่อหมดเวลา</li><li>สุ่มลำดับข้อสอบและสลับตัวเลือกทุกครั้งที่เริ่มทำ</li><li>บันทึกคะแนนและประวัติการสอบในอุปกรณ์</li><li>แสดงคะแนนและเฉลยหลังทำเสร็จ</li><li>รองรับการใช้งานทั้งคอมพิวเตอร์และโทรศัพท์</li></ul><p class="notice">หมายเหตุ: คะแนนและประวัติถูกเก็บไว้ในเบราว์เซอร์ของอุปกรณ์นี้ด้วย localStorage หากล้างข้อมูลเว็บไซต์หรือเปลี่ยนอุปกรณ์ ประวัติอาจไม่ตามไปด้วย ระบบยังไม่มีบัญชีผู้ใช้หรือฐานข้อมูลกลาง</p></div></section>
+</main><footer>© 2026 ExamHub · คลังข้อสอบและแบบทดสอบออนไลน์สำหรับนักเรียน ม.ปลาย</footer>
+
+<script>
+const exams = [
+{id:1,subject:'คณิตศาสตร์',grade:'ม.4',title:'เซตและตรรกศาสตร์เบื้องต้น',desc:'ทบทวนพื้นฐานเซต ประพจน์ และตัวเชื่อมทางตรรกศาสตร์',level:'พื้นฐาน',time:10,icon:'📐',questions:[
+['ข้อใดเป็นเซตของจำนวนเต็มบวกที่น้อยกว่า 4',['{0,1,2,3}','{1,2,3}','{1,2,3,4}','{0,1,2,3,4}'],1,'จำนวนเต็มบวกเริ่มที่ 1 และน้อยกว่า 4 จึงได้ 1, 2, 3'],
+['ถ้า p เป็นจริง และ q เป็นเท็จ แล้ว p และ q มีค่าความจริงใด',['จริง','เท็จ','ไม่สามารถระบุได้','เป็นได้ทั้งสองค่า'],1,'การเชื่อม “และ” จะจริงเมื่อทั้งสองประพจน์จริงเท่านั้น'],
+['เซตว่างเขียนแทนด้วยสัญลักษณ์ใด',['∅','U','∈','⊂'],0,'เซตว่างคือเซตที่ไม่มีสมาชิก ใช้สัญลักษณ์ ∅ หรือ {}'],
+['ถ้า A={1,2,3} และ B={3,4} แล้ว A∩B คือข้อใด',['{1,2}','{3}','{1,2,3,4}','{4}'],1,'อินเตอร์เซกชันคือสมาชิกที่อยู่ร่วมกันทั้งสองเซต'],
+['ประพจน์ p ∨ q จะเป็นเท็จเมื่อใด',['p จริง q จริง','p จริง q เท็จ','p เท็จ q จริง','p เท็จ q เท็จ'],3,'ตัวเชื่อมหรือ (∨) เป็นเท็จเมื่อทั้งสองประพจน์เป็นเท็จเท่านั้น']]},
+{id:2,subject:'คณิตศาสตร์',grade:'ม.5',title:'เวกเตอร์และการดำเนินการ',desc:'ฝึกการบวก ลบ และหาขนาดของเวกเตอร์',level:'ปานกลาง',time:12,icon:'🧭',questions:[
+['เวกเตอร์ (3,4) มีขนาดเท่าใด',['3','4','5','7'],2,'ขนาดเท่ากับ √(3²+4²) = 5'],
+['เวกเตอร์ (2,1) + (3,4) เท่ากับข้อใด',['(5,5)','(6,4)','(1,3)','(5,4)'],0,'บวกองค์ประกอบตำแหน่งเดียวกัน: (2+3, 1+4)'],
+['เวกเตอร์ (5,2) − (1,3) เท่ากับข้อใด',['(6,5)','(4,-1)','(4,1)','(5,-1)'],1,'ลบองค์ประกอบตามตำแหน่ง: (5−1, 2−3)'],
+['เวกเตอร์หน่วยมีขนาดเท่าใด',['0','1','2','ขึ้นอยู่กับทิศทาง'],1,'เวกเตอร์หน่วยมีขนาดเท่ากับ 1 เสมอ'],
+['ถ้า a=(2,3) แล้ว 2a เท่ากับข้อใด',['(2,6)','(4,3)','(4,6)','(1,3)'],2,'คูณสเกลาร์กับทุกองค์ประกอบของเวกเตอร์']]},
+{id:3,subject:'วิทยาศาสตร์',grade:'ม.4',title:'เซลล์และการทำงานของสิ่งมีชีวิต',desc:'ออร์แกเนลล์ หน้าที่ของเซลล์ และกระบวนการพื้นฐาน',level:'พื้นฐาน',time:10,icon:'🧬',questions:[
+['ออร์แกเนลล์ใดเป็นแหล่งสร้างพลังงาน ATP ส่วนใหญ่ของเซลล์',['ไรโบโซม','ไมโทคอนเดรีย','กอลจิบอดี','นิวเคลียส'],1,'ไมโทคอนเดรียเป็นบริเวณสำคัญของการหายใจระดับเซลล์และการสร้าง ATP'],
+['โครงสร้างใดควบคุมการผ่านเข้าออกของสารในเซลล์',['เยื่อหุ้มเซลล์','ผนังเซลล์','ไซโทพลาซึม','นิวคลีโอลัส'],0,'เยื่อหุ้มเซลล์มีสมบัติเลือกผ่าน ควบคุมการแลกเปลี่ยนสาร'],
+['สารพันธุกรรมหลักของสิ่งมีชีวิตส่วนใหญ่คืออะไร',['โปรตีน','ไขมัน','DNA','กลูโคส'],2,'DNA ทำหน้าที่เก็บข้อมูลทางพันธุกรรม'],
+['กระบวนการสังเคราะห์ด้วยแสงเกิดขึ้นเด่นในออร์แกเนลล์ใด',['ไมโทคอนเดรีย','คลอโรพลาสต์','ไรโบโซม','แวคิวโอล'],1,'คลอโรพลาสต์มีคลอโรฟิลล์ช่วยรับพลังงานแสง'],
+['หน่วยพื้นฐานของสิ่งมีชีวิตคืออะไร',['อวัยวะ','เนื้อเยื่อ','เซลล์','ระบบอวัยวะ'],2,'เซลล์เป็นหน่วยโครงสร้างและหน้าที่พื้นฐานของสิ่งมีชีวิต']]},
+{id:4,subject:'ภาษาอังกฤษ',grade:'ม.5',title:'English Grammar: Tenses',desc:'ฝึกใช้ Present, Past และ Future Tenses ในบริบท',level:'ปานกลาง',time:10,icon:'🌐',questions:[
+['She _____ to school every day.',['go','goes','going','gone'],1,'ประธานเอกพจน์บุรุษที่สามใน Present Simple ใช้กริยาเติม -s/-es'],
+['They _____ football yesterday.',['play','plays','played','playing'],2,'คำว่า yesterday บ่งบอกเหตุการณ์ในอดีต ใช้ Past Simple'],
+['I _____ my homework now.',['do','did','am doing','does'],2,'now แสดงว่ากำลังทำ ใช้ Present Continuous'],
+['We _____ visit our grandparents tomorrow.',['will','was','did','has'],0,'will ใช้กล่าวถึงเหตุการณ์ในอนาคต'],
+['He has _____ breakfast already.',['eat','ate','eaten','eating'],2,'Present Perfect ใช้ has/have + past participle (V.3)']]},
+{id:5,subject:'ภาษาไทย',grade:'ม.6',title:'การอ่านจับใจความและวิเคราะห์',desc:'ฝึกแยกใจความสำคัญ ข้อเท็จจริง และข้อคิดเห็น',level:'พื้นฐาน',time:8,icon:'📖',questions:[
+['ใจความสำคัญของย่อหน้าคืออะไร',['รายละเอียดปลีกย่อย','ประเด็นหลักที่ผู้เขียนต้องการสื่อ','ตัวอย่างประกอบ','คำศัพท์ยากในย่อหน้า'],1,'ใจความสำคัญคือสาระหลักที่ครอบคลุมเนื้อหาของย่อหน้า'],
+['ข้อใดเป็นข้อคิดเห็น',['น้ำเดือดที่ 100°C ที่ความดัน 1 atm','กรุงเทพฯ เป็นเมืองหลวงของไทย','การอ่านหนังสือเป็นกิจกรรมที่ดีที่สุด','หนึ่งสัปดาห์มี 7 วัน'],2,'คำว่า “ดีที่สุด” เป็นการประเมินคุณค่า จึงเป็นข้อคิดเห็น'],
+['ข้อใดเป็นลักษณะของภาษาทางการ',['หวัดดี','ขอบใจนะ','จึงเรียนมาเพื่อโปรดพิจารณา','เออ ได้เลย'],2,'ภาษาทางการใช้ถ้อยคำสุภาพและเป็นแบบแผน'],
+['การอ่านเชิงวิเคราะห์ควรทำสิ่งใด',['เชื่อทุกข้อความทันที','พิจารณาเหตุผลและหลักฐาน','อ่านเฉพาะชื่อเรื่อง','ข้ามข้อมูลประกอบ'],1,'การวิเคราะห์ต้องพิจารณาความน่าเชื่อถือ เหตุผล และหลักฐาน'],
+['คำราชาศัพท์ใช้เพื่ออะไร',['เพิ่มความยาวของประโยค','ใช้กับบุคคลทั่วไปทุกคน','แสดงความเหมาะสมตามฐานะบุคคล','ใช้แทนคำเชื่อม'],2,'คำราชาศัพท์เป็นถ้อยคำที่ใช้ให้เหมาะสมกับพระมหากษัตริย์และพระบรมวงศานุวงศ์']]},
+{id:6,subject:'สังคมศึกษา',grade:'ม.6',title:'หน้าที่พลเมืองและกฎหมายพื้นฐาน',desc:'ทบทวนสิทธิ หน้าที่ และหลักการอยู่ร่วมกันในสังคม',level:'ปานกลาง',time:10,icon:'⚖️',questions:[
+['กฎหมายสูงสุดของประเทศไทยคือข้อใด',['พระราชบัญญัติ','รัฐธรรมนูญ','พระราชกำหนด','กฎกระทรวง'],1,'รัฐธรรมนูญเป็นกฎหมายสูงสุดของประเทศ'],
+['การเคารพสิทธิผู้อื่นส่งผลอย่างไร',['ทำให้เกิดความขัดแย้ง','ช่วยให้สังคมอยู่ร่วมกันอย่างสงบ','ทำให้ไม่ต้องมีกฎหมาย','ลดความรับผิดชอบ'],1,'การเคารพสิทธิช่วยลดการละเมิดและส่งเสริมการอยู่ร่วมกัน'],
+['หลักธรรมาภิบาลเน้นเรื่องใด',['ความโปร่งใสและตรวจสอบได้','การใช้อำนาจโดยไม่มีขอบเขต','การเลือกปฏิบัติ','การปิดบังข้อมูลทุกกรณี'],0,'ธรรมาภิบาลเน้นความโปร่งใส ความรับผิดชอบ และการมีส่วนร่วม'],
+['หน้าที่สำคัญของพลเมืองตามระบอบประชาธิปไตยคือข้อใด',['ละเมิดสิทธิผู้อื่น','เคารพกฎหมายและสิทธิของผู้อื่น','หลีกเลี่ยงการรับผิดชอบ','ไม่รับฟังความเห็นต่าง'],1,'พลเมืองควรเคารพกติกาส่วนรวมและสิทธิของบุคคลอื่น'],
+['การเลือกตั้งที่สุจริตควรมีลักษณะอย่างไร',['ซื้อเสียง','ข่มขู่ผู้มีสิทธิ','ลงคะแนนอย่างอิสระ','ปลอมแปลงผลคะแนน'],2,'ผู้มีสิทธิควรตัดสินใจโดยอิสระ ปราศจากการบังคับหรือซื้อเสียง']]},
+{id:7,subject:'เทคโนโลยี',grade:'ม.5',title:'พื้นฐานการเขียนโปรแกรม',desc:'ตรรกะ อัลกอริทึม และแนวคิดการเขียนโปรแกรม',level:'ปานกลาง',time:12,icon:'💻',questions:[
+['ตัวแปร (Variable) ใช้สำหรับอะไร',['จัดเก็บข้อมูล','แสดงผลภาพเท่านั้น','เชื่อมต่ออินเทอร์เน็ตเท่านั้น','ปิดโปรแกรม'],0,'ตัวแปรเป็นชื่ออ้างอิงพื้นที่เก็บข้อมูลที่โปรแกรมนำไปใช้'],
+['ผลลัพธ์ของ 7 % 3 ในภาษาโปรแกรมทั่วไปคือข้อใด',['1','2','3','4'],0,'เครื่องหมาย % ใช้หารเอาเศษ และ 7 หาร 3 เหลือเศษ 1'],
+['อัลกอริทึมหมายถึงอะไร',['อุปกรณ์คอมพิวเตอร์','ลำดับขั้นตอนการแก้ปัญหา','ภาษาเครื่องเท่านั้น','หน้าจอแสดงผล'],1,'อัลกอริทึมคือขั้นตอนที่ชัดเจนและเป็นลำดับ'],
+['คำสั่ง if ใช้ทำอะไร',['ทำซ้ำเสมอ','ตัดสินใจตามเงื่อนไข','ประกาศตัวแปรเท่านั้น','ปิดเครื่อง'],1,'if ใช้ตรวจสอบเงื่อนไขเพื่อเลือกทำงาน'],
+['ข้อใดเป็นชนิดข้อมูลจำนวนเต็ม',['"Hello"','3.14','25','True'],2,'จำนวนเต็ม (integer) ใช้แทนค่าที่ไม่มีส่วนทศนิยม']]}
+];
+let current=null, index=0, answers=[], quizQuestions=[], secondsLeft=0, timerHandle=null, startedAt=0;
+const HISTORY_KEY='examhub_exam_history_v1';
+function showPage(page){
+ ['home','library','about','history'].forEach(p=>{const el=document.getElementById(p+'View');if(el)el.style.display=p===page?'block':'none'});
+ document.getElementById('quizView').style.display='none';
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='library')renderCards(); if(page==='history')renderHistory(); window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function card(e){return `<article class="exam-card"><div class="subject-icon">${e.icon}</div><span class="pill">${e.subject}</span><h3>${e.title}</h3><p>${e.desc}</p><div class="meta"><span>🎓 ${e.grade}</span><span>⏱ ${e.time} นาที</span><span>📝 ${e.questions.length} ข้อ</span></div><div class="card-actions"><button class="btn" onclick="startQuiz(${e.id})">เริ่มทำข้อสอบ</button></div></article>`}
+function renderCards(){
+ let q=(document.getElementById('search')?.value||'').toLowerCase(),g=document.getElementById('grade')?.value||'',s=document.getElementById('subject')?.value||'';
+ let list=exams.filter(e=>(e.title+e.desc+e.subject).toLowerCase().includes(q)&&(!g||e.grade===g)&&(!s||e.subject===s));
+ document.getElementById('allCards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">ไม่พบข้อสอบที่ตรงกับการค้นหา</div>';
+}
+document.getElementById('featured').innerHTML=exams.slice(0,3).map(card).join('');
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function startQuiz(id){
+ current=exams.find(e=>e.id===id);index=0;answers=[];
+ quizQuestions=shuffle(current.questions).map(q=>{let opts=q[1].map((text,i)=>({text,correct:i===q[2]}));opts=shuffle(opts);return {prompt:q[0],options:opts,explanation:q[3]};});
+ secondsLeft=current.time*60;startedAt=Date.now();
+ document.getElementById('homeView').style.display='none';document.getElementById('libraryView').style.display='none';document.getElementById('aboutView').style.display='none';document.getElementById('historyView').style.display='none';
+ document.getElementById('quizView').style.display='block';document.getElementById('quizLabel').textContent=current.subject+' · '+current.grade+' · '+current.title;
+ renderQuestion();updateTimer();clearInterval(timerHandle);timerHandle=setInterval(tick,1000);window.scrollTo(0,0);
+}
+function tick(){secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(timerHandle);finish(true);}}
+function updateTimer(){let m=Math.floor(secondsLeft/60),s=secondsLeft%60;document.getElementById('timer').textContent='⏱ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(secondsLeft<=60)document.getElementById('timer').style.color='#dc2626';else document.getElementById('timer').style.color='#b45309';}
+function renderQuestion(){
+ let q=quizQuestions[index],pct=(index+1)/quizQuestions.length*100;
+ document.getElementById('quizBody').innerHTML=`<div style="color:#64748b;font-size:14px">ข้อ ${index+1} จาก ${quizQuestions.length}</div><div class="progress"><div style="width:${pct}%"></div></div><div class="question">${q.prompt}</div>${q.options.map((o,i)=>`<button class="option ${answers[index]===i?'selected':''}" onclick="choose(${i})">${'กขคง'[i]}. ${o.text}</button>`).join('')}<div class="quiz-actions"><button class="btn secondary" onclick="prev()" ${index===0?'disabled':''}>ย้อนกลับ</button><button class="btn" onclick="next()">${index===quizQuestions.length-1?'ส่งคำตอบ':'ข้อถัดไป →'}</button></div><p style="color:#64748b;font-size:13px">ระบบจะส่งคำตอบอัตโนมัติเมื่อหมดเวลา</p>`;
+}
+function choose(i){answers[index]=i;renderQuestion();}
+function prev(){if(index>0){index--;renderQuestion();}}
+function next(){if(answers[index]===undefined){alert('กรุณาเลือกคำตอบก่อน');return;}if(index<quizQuestions.length-1){index++;renderQuestion();}else finish(false);}
+function finish(auto=false){
+ if(!current)return;clearInterval(timerHandle);
+ let score=quizQuestions.reduce((n,q,i)=>n+(q.options[answers[i]]?.correct?1:0),0);
+ let duration=Math.round((Date.now()-startedAt)/1000),record={id:Date.now(),title:current.title,subject:current.subject,grade:current.grade,score,total:quizQuestions.length,percent:Math.round(score/quizQuestions.length*100),duration,finishedAt:new Date().toLocaleString('th-TH'),auto};
+ let history=getHistory();history.unshift(record);localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(0,100)));
+ document.getElementById('timer').textContent='เสร็จสิ้น';document.getElementById('quizBody').innerHTML=`<div class="result"><div style="font-size:48px">🏆</div><h2>${auto?'หมดเวลาสอบแล้ว':'ทำแบบทดสอบเสร็จแล้ว!'}</h2><div class="score">${score}/${quizQuestions.length}</div><p>คะแนนของคุณคิดเป็น ${record.percent}%</p><p>ใช้เวลา ${formatDuration(duration)}</p><button class="btn" onclick="showReview()">ดูเฉลยและคำอธิบาย</button> <button class="btn secondary" onclick="exitQuiz()">กลับคลังข้อสอบ</button></div>`;
+}
+function showReview(){
+ let score=quizQuestions.reduce((n,q,i)=>n+(q.options[answers[i]]?.correct?1:0),0);
+ document.getElementById('quizBody').innerHTML=`<h2>ผลคะแนน ${score}/${quizQuestions.length}</h2>`+quizQuestions.map((q,i)=>{let correct=q.options.find(o=>o.correct);return `<div style="border-top:1px solid #e5eaf2;padding:14px 0"><b>${i+1}. ${q.prompt}</b><p style="color:${q.options[answers[i]]?.correct?'#0f9f6e':'#dc2626'}">คำตอบของคุณ: ${q.options[answers[i]]?.text||'ไม่ได้ตอบ'}</p><p><b>คำตอบที่ถูก:</b> ${correct.text}</p><p style="color:#64748b">${q.explanation}</p></div>`}).join('')+`<button class="btn" onclick="exitQuiz()">กลับคลังข้อสอบ</button>`;
+}
+function getHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');}catch(e){return [];}}
+function formatDuration(sec){return Math.floor(sec/60)+' นาที '+sec%60+' วินาที';}
+function renderHistory(){
+ let h=getHistory(),el=document.getElementById('historyList');
+ el.innerHTML=h.length?h.map(r=>`<div class="history-item"><div><b>${r.title}</b><div style="color:#64748b;font-size:13px">${r.subject} · ${r.grade} · ${r.finishedAt}</div><small>ใช้เวลา ${formatDuration(r.duration)}${r.auto?' · ส่งอัตโนมัติเมื่อหมดเวลา':''}</small></div><div style="text-align:right"><b style="font-size:20px;color:#2563eb">${r.score}/${r.total}</b><div>${r.percent}%</div></div></div>`).join(''):'ยังไม่มีประวัติการสอบ ลองเลือกข้อสอบจากคลังแล้วเริ่มทำได้เลย';
+}
+function clearHistory(){if(confirm('ต้องการลบประวัติการสอบทั้งหมดในอุปกรณ์นี้หรือไม่?')){localStorage.removeItem(HISTORY_KEY);renderHistory();}}
+function exitQuiz(){clearInterval(timerHandle);showPage('library');}
+</script></body></html>
